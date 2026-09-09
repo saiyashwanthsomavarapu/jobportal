@@ -14,13 +14,19 @@ $remoteCount = count(array_filter($jobs, fn($job) => strtolower($job['workplace_
 
 function countryFlag(?string $country): string
 {
-  return match (strtolower(trim((string)$country))) {
-    'united states', 'usa', 'us' => '🇺🇸',
-    'canada' => '🇨🇦',
-    'india' => '🇮🇳',
-    'mexico' => '🇲🇽',
-    default => '🌐',
+  $src = match (strtolower(trim((string)$country))) {
+    'united states', 'usa', 'us' => SITE_URL . '/flags/us.svg',
+    'canada' => SITE_URL . '/flags/canada.svg',
+    'india' => SITE_URL . '/flags/india.svg',
+    'mexico' => SITE_URL . '/flags/mexico.svg',
+    default => '',
   };
+
+  if (!$src) {
+    return '<span class="inline-flex h-[15px] w-[22px] items-center justify-center rounded-sm border border-base-300 bg-base-200 text-[10px] text-base-content/50">--</span>';
+  }
+
+  return '<img class="inline-block rounded-sm border border-base-300 object-cover align-middle" src="' . e($src) . '" width="22" height="15" alt="' . e((string)$country) . ' flag" loading="lazy" style="display:inline-block;width:22px;min-width:22px;height:15px;object-fit:cover;vertical-align:middle">';
 }
 
 // Badge colour classes per workplace type, matching the theme palette
@@ -82,7 +88,7 @@ function workplaceBadgeClass(string $workplace): string
 <body class="bg-bg text-ink min-h-screen flex flex-col">
 
   <!-- Header -->
-  <header class="navbar bg-surface border-b border-line px-4 md:px-8">
+  <!-- <header class="navbar bg-surface border-b border-line px-4 md:px-8">
     <div class="flex-1 flex items-center gap-2">
       <div class="bg-primary rounded-lg p-2 flex items-center justify-center">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary-content" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -94,7 +100,7 @@ function workplaceBadgeClass(string $workplace): string
     <nav class="flex-none" aria-label="Primary navigation">
       <a href="#open-roles" class="text-ink2 hover:text-primary text-sm font-medium">All Jobs</a>
     </nav>
-  </header>
+  </header> -->
 
   <main class="flex-1">
     <!-- Hero -->
@@ -199,7 +205,7 @@ function workplaceBadgeClass(string $workplace): string
                   <span class="badge rounded-full font-medium <?= workplaceBadgeClass($workplace) ?>"><?= e($job['workplace_type']) ?></span>
                 </td>
                 <td data-label="Location">
-                  <span class="flex items-center gap-2 text-ink2"><span><?= e($location) ?> <?= countryFlag($job['country'] ?? '') ?></span></span>
+                  <span class="flex items-center gap-2 text-ink2"><span><?= e($location) ?></span><?= countryFlag($job['country'] ?? '') ?></span>
                 </td>
                 <td data-label="Post Date" class="text-ink2 text-sm">
                   <time datetime="<?= e($job['open_date']) ?>"><?= date('j F Y', strtotime($job['open_date'])) ?></time>

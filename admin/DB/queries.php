@@ -373,16 +373,16 @@ function getAdminUsersPaginated(bool $includeSuperadmins, int $offset, int $perP
 
 function clientNameExistsForOtherClient(string $clientName, int $excludeClientId = 0): bool
 {
-    $stmt = db()->prepare('SELECT id FROM clients WHERE client_name = ? AND id != ?');
-    $stmt->execute([strtolower($clientName), $excludeClientId]);
+    $stmt = db()->prepare('SELECT id FROM clients WHERE LOWER(client_name) = LOWER(?) AND id != ?');
+    $stmt->execute([$clientName, $excludeClientId]);
 
     return (bool) $stmt->fetch();
 }
 
 function clientNameExists(string $clientName): bool
 {
-    $stmt = db()->prepare('SELECT id FROM clients WHERE client_name = ?');
-    $stmt->execute([strtolower($clientName)]);
+    $stmt = db()->prepare('SELECT id FROM clients WHERE LOWER(client_name) = LOWER(?)');
+    $stmt->execute([$clientName]);
 
     return (bool) $stmt->fetch();
 }
@@ -390,13 +390,13 @@ function clientNameExists(string $clientName): bool
 function updateClientName(int $clientId, string $clientName): void
 {
     $stmt = db()->prepare('UPDATE clients SET client_name = ?, updated_at = NOW() WHERE id = ?');
-    $stmt->execute([strtolower($clientName), $clientId]);
+    $stmt->execute([$clientName, $clientId]);
 }
 
 function createClient(string $clientName, int $createdBy): void
 {
     $stmt = db()->prepare('INSERT INTO clients (client_name, created_by) VALUES (?, ?)');
-    $stmt->execute([strtolower($clientName), $createdBy]);
+    $stmt->execute([$clientName, $createdBy]);
 }
 
 function countJobsForClient(int $clientId): int

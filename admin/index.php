@@ -27,13 +27,19 @@ try {
 
 function dashboardFlag(?string $country): string
 {
-  return match (strtolower(trim((string)$country))) {
-    'united states', 'usa', 'us' => '🇺🇸',
-    'canada' => '🇨🇦',
-    'india' => '🇮🇳',
-    'mexico' => '🇲🇽',
-    default => '🌐',
+  $src = match (strtolower(trim((string)$country))) {
+    'united states', 'usa', 'us' => SITE_URL . '/flags/us.svg',
+    'canada' => SITE_URL . '/flags/canada.svg',
+    'india' => SITE_URL . '/flags/india.svg',
+    'mexico' => SITE_URL . '/flags/mexico.svg',
+    default => '',
   };
+
+  if (!$src) {
+    return '<span class="inline-flex h-[15px] w-[22px] items-center justify-center rounded-sm border border-base-300 bg-base-200 text-[10px] text-base-content/50">--</span>';
+  }
+
+  return '<img class="inline-block rounded-sm border border-base-300 object-cover align-middle" src="' . e($src) . '" width="22" height="15" alt="' . e((string)$country) . ' flag" loading="lazy" style="display:inline-block;width:22px;min-width:22px;height:15px;object-fit:cover;vertical-align:middle">';
 }
 
 function dashboardStatus(array $job): array
@@ -272,17 +278,19 @@ $stats = [
                       <?php endif; ?>
                       class="group border-t border-base-300 transition-colors hover:bg-[#F28C28] <?= $isClosedRow ? 'cursor-default' : 'cursor-pointer' ?>">
                       <td class="min-w-64 px-4 py-3.5 align-middle group-hover:bg-[#F28C28]">
-                        <strong class="block font-medium text-base-content group-hover:text-white text-base"><?= e($job['job_title']) ?></strong>
-                        <small class="mt-1 flex items-center gap-1.5 font-mono text-xs text-base-content/55 group-hover:text-white/80">
-                          <code>Client name: <?= e($job['client_name'] ?? '') ?></code>
-                          <i>·</i> Job Code: <?= e($job["client_code"] ?: 'General') ?>
+                        <strong class="block font-medium text-base-content group-hover:text-white text-base"><?= e(ucwords($job['job_title'])) ?></strong>
+                        <small class="mt-1 flex items-center gap-1.5 text-xs text-base-content/55 group-hover:text-white/80">
+                          <strong>
+                            <code>Client name: <?= e($job['client_name'] ?? '') ?></code>
+                            <i>·</i> Job Code: <?= e($job["client_code"] ?: 'General') ?>
+                          </strong>
                         </small>
                       </td>
                       <td class="px-4 py-3.5 align-middle group-hover:bg-[#F28C28]">
                         <span class="flex items-center gap-1.5 whitespace-nowrap text-base-content/80 group-hover:text-white">
 
                           <?= e($job['city'] ?: $job['country']) ?>,
-                          <b><?= dashboardFlag($job['country']) ?></b>
+                          <?= dashboardFlag($job['country']) ?>
                         </span>
                         <small class="mt-1 block text-xs text-base-content/55 group-hover:text-white/80"><?= e($job['workplace_type'] ?: '—') ?></small>
                       </td>
@@ -316,7 +324,7 @@ $stats = [
               <?php foreach ($byCountry as $row): $count = (int)$row['cnt'];
                                                                                                   $percentage = $total ? round($count / $total * 100) : 0; ?>
                 <a href="<?= ADMIN_URL ?>/pages/jobs.php?country=<?= urlencode($row['country']) ?>">
-                  <div><span><b><?= dashboardFlag($row['country']) ?></b><?= e($row['country'] === 'United States' ? 'USA' : $row['country']) ?></span><small><?= number_format($count) ?> job<?= $count === 1 ? '' : 's' ?></small></div><span class="country-track"><i style="width:<?= max(4, min(100, $percentage)) ?>%"></i></span>
+                  <div><span><?= dashboardFlag($row['country']) ?><?= e($row['country'] === 'United States' ? 'USA' : $row['country']) ?></span><small><?= number_format($count) ?> job<?= $count === 1 ? '' : 's' ?></small></div><span class="country-track"><i style="width:<?= max(4, min(100, $percentage)) ?>%"></i></span>
                 </a>
               <?php endforeach; ?>
             </div><?php endif; ?>

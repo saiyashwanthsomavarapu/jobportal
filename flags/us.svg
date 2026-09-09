@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 15" width="22" height="15" role="img" aria-label="United States flag">
+  <rect width="22" height="15" fill="#b22234"/>
+  <rect y="1.15" width="22" height="1.15" fill="#fff"/>
+  <rect y="3.45" width="22" height="1.15" fill="#fff"/>
+  <rect y="5.75" width="22" height="1.15" fill="#fff"/>
+  <rect y="8.05" width="22" height="1.15" fill="#fff"/>
+  <rect y="10.35" width="22" height="1.15" fill="#fff"/>
+  <rect y="12.65" width="22" height="1.15" fill="#fff"/>
+  <rect width="8.8" height="8.08" fill="#3c3b6e"/>
+  <g fill="#fff">
+    <circle cx="0.8" cy="0.7" r="0.22"/>
+    <circle cx="2.2" cy="0.7" r="0.22"/>
+    <circle cx="3.6" cy="0.7" r="0.22"/>
+    <circle cx="5" cy="0.7" r="0.22"/>
+    <circle cx="6.4" cy="0.7" r="0.22"/>
+    <circle cx="7.8" cy="0.7" r="0.22"/>
+    <circle cx="1.5" cy="1.5" r="0.22"/>
+    <circle cx="2.9" cy="1.5" r="0.22"/>
+    <circle cx="4.3" cy="1.5" r="0.22"/>
+    <circle cx="5.7" cy="1.5" r="0.22"/>
+    <circle cx="7.1" cy="1.5" r="0.22"/>
+    <circle cx="0.8" cy="2.3" r="0.22"/>
+    <circle cx="2.2" cy="2.3" r="0.22"/>
+    <circle cx="3.6" cy="2.3" r="0.22"/>
+    <circle cx="5" cy="2.3" r="0.22"/>
+    <circle cx="6.4" cy="2.3" r="0.22"/>
+    <circle cx="7.8" cy="2.3" r="0.22"/>
+    <circle cx="1.5" cy="3.1" r="0.22"/>
+    <circle cx="2.9" cy="3.1" r="0.22"/>
+    <circle cx="4.3" cy="3.1" r="0.22"/>
+    <circle cx="5.7" cy="3.1" r="0.22"/>
+    <circle cx="7.1" cy="3.1" r="0.22"/>
+    <circle cx="0.8" cy="3.9" r="0.22"/>
+    <circle cx="2.2" cy="3.9" r="0.22"/>
+    <circle cx="3.6" cy="3.9" r="0.22"/>
+    <circle cx="5" cy="3.9" r="0.22"/>
+    <circle cx="6.4" cy="3.9" r="0.22"/>
+    <circle cx="7.8" cy="3.9" r="0.22"/>
+    <circle cx="1.5" cy="4.7" r="0.22"/>
+    <circle cx="2.9" cy="4.7" r="0.22"/>
+    <circle cx="4.3" cy="4.7" r="0.22"/>
+    <circle cx="5.7" cy="4.7" r="0.22"/>
+    <circle cx="7.1" cy="4.7" r="0.22"/>
+    <circle cx="0.8" cy="5.5" r="0.22"/>
+    <circle cx="2.2" cy="5.5" r="0.22"/>
+    <circle cx="3.6" cy="5.5" r="0.22"/>
+    <circle cx="5" cy="5.5" r="0.22"/>
+    <circle cx="6.4" cy="5.5" r="0.22"/>
+    <circle cx="7.8" cy="5.5" r="0.22"/>
+    <circle cx="1.5" cy="6.3" r="0.22"/>
+    <circle cx="2.9" cy="6.3" r="0.22"/>
+    <circle cx="4.3" cy="6.3" r="0.22"/>
+    <circle cx="5.7" cy="6.3" r="0.22"/>
+    <circle cx="7.1" cy="6.3" r="0.22"/>
+    <circle cx="0.8" cy="7.1" r="0.22"/>
+    <circle cx="2.2" cy="7.1" r="0.22"/>
+    <circle cx="3.6" cy="7.1" r="0.22"/>
+    <circle cx="5" cy="7.1" r="0.22"/>
+    <circle cx="6.4" cy="7.1" r="0.22"/>
+    <circle cx="7.8" cy="7.1" r="0.22"/>
+  </g>
+</svg>

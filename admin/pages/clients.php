@@ -375,7 +375,7 @@ $postJobIconBaseClass = "flex size-7 shrink-0 items-center justify-center rounde
                   <tr class="group border-t border-base-300 transition-colors hover:bg-[#F28C28]">
                     <td class=" group-hover:bg-[#F28C28]">
                       <strong class="block font-medium text-base-content group-hover:text-white">
-                        <?= e($c["client_name"]) ?>
+                        <?= e($c["client_name"] ?? "") ?>
                       </strong>
                     </td>
                     <td class="group-hover:bg-[#F28C28] group-hover:text-white">

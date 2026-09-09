@@ -69,7 +69,7 @@ function renderJobsTableBody(array $jobs): string
         <div class="grid place-items-center gap-2 text-center text-base-content/60">
           <strong class="text-base font-semibold text-base-content">No jobs found</strong>
           <span class="text-sm">Try adjusting your filters or create a new job.</span>
-          <a class="btn btn-primary btn-sm mt-2" href="<?= ADMIN_URL ?>/pages/post_job.php">Create Job</a>
+          <button class="btn btn-primary btn-sm !text-white mt-2" onclick="window.location.href='<?= ADMIN_URL ?>/pages/post_job.php'">Create Job</button>
         </div>
       </td>
     </tr>
@@ -78,7 +78,6 @@ function renderJobsTableBody(array $jobs): string
     $jobCount = count($jobs);
     foreach ($jobs as $index => $job): $expired = $job['status'] === 'published' && !empty($job['close_date']) && strtotime($job['close_date']) < strtotime('today');
       [$statusLabel, $statusClass] = jobsStatus($job['status'], $expired);
-      $publicUrl = SITE_URL . '/job-detail.php?slug=' . urlencode($job['slug']);
       $editUrl = ADMIN_URL . '/pages/post_job.php?edit=' . (int)$job['id'];
       $isClosedRow = $statusClass === 'closed';
       $rowEditAttribute = $isClosedRow ? '' : ' data-edit="' . e($editUrl) . '"';
@@ -87,14 +86,12 @@ function renderJobsTableBody(array $jobs): string
         <td class="w-11 px-3 text-center align-middle group-hover:bg-[#F28C28]"><input class="row-check checkbox checkbox-primary checkbox-sm mx-auto" type="checkbox" name="ids[]" value="<?= (int)$job['id'] ?>" aria-label="Select <?= e($job['job_title']) ?>"></td>
         <?php if (!$isClosedRow): ?><a href="<?= e($editUrl) ?>" target="_blank" class="cursor-pointer" rel="noopener"><?php endif; ?>
           <td class="min-w-64 px-4 py-3.5 align-middle group-hover:bg-[#F28C28] <?= $rowCursorClass ?>">
-
             <b class="block font-medium text-base-content group-hover:text-white text-base"><?= e(ucwords($job['job_title'])) ?></b>
-            <small class="mt-1 block font-mono text-xs text-base-content/55 group-hover:text-white/80">Client name: <?= e($job['client_name'] ?? '') ?> <i>·</i> Job code: <?= e($job["client_code"]) ?></small>
-
+            <small class="mt-1 block font-mono text-xs text-base-content/55 group-hover:text-white/80"><strong>Client name: <?= e($job['client_name'] ?? '') ?> <i>·</i> Job code: <?= e($job["client_code"]) ?></strong></small>
           </td>
           <td class="px-4 py-3.5 align-middle group-hover:bg-[#F28C28] <?= $rowCursorClass ?>">
             <span class="flex items-center gap-1.5 whitespace-nowrap text-base-content/80 group-hover:text-white">
-              <b><?= countryFlag($job['country']) ?></b>
+              <?= countryFlag($job['country']) ?>
               <?= e($job['country']) ?>
             </span>
           </td>
@@ -104,7 +101,6 @@ function renderJobsTableBody(array $jobs): string
           <td class="px-4 py-3.5 align-middle group-hover:bg-[#F28C28] <?= $rowCursorClass ?>">
             <span class="badge badge-soft badge-sm whitespace-nowrap capitalize"><?= e($job['workplace_type']) ?></span>
           </td>
-          <td class="px-4 py-3.5 align-middle text-base-content/65 group-hover:bg-[#F28C28] group-hover:text-white! <?= $rowCursorClass ?>"><?= e($job['experience'] ?: '—') ?></td>
           <td class="px-4 py-3.5 align-middle text-base-content/65 group-hover:bg-[#F28C28] group-hover:text-white! <?= $rowCursorClass ?>">
             <?= e($job['job_type'] ?: '—') ?>
           </td>
@@ -445,7 +441,7 @@ $warnMessage = flash('warn');
         <!-- Country -->
         <fieldset class="fieldset">
           <?= renderJobsFilterSelect('country', 'All Countries', $fCountry, array_map(
-            fn($country) => ['value' => $country, 'label' => countryFlag($country) . ' ' . $country],
+            fn($country) => ['value' => $country, 'label' => $country],
             $countryOptions
           )) ?>
         </fieldset>
@@ -497,7 +493,6 @@ $warnMessage = flash('warn');
                   <th>Country</th>
                   <th>Status</th>
                   <th>Workplace</th>
-                  <th>Experience</th>
                   <th>Type</th>
                   <th>Posted By</th>
                   <th>Created</th>

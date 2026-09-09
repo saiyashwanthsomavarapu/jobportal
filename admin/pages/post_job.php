@@ -3,6 +3,7 @@
 require_once dirname(__DIR__) . "/auth.php";
 require_once dirname(__DIR__) . "/DB/queries.php";
 require_once dirname(__DIR__) . "/utils/classes.php";
+require_once dirname(__DIR__) . "/DB/helpers.php";
 
 if (!currentAdminCanWrite()) {
   flash("error", "Read-only users cannot create or edit jobs.");
@@ -75,13 +76,6 @@ try {
 
 $countryData = require __DIR__ . "/../config/countries.php";
 $countries = $countryData;
-$countryFlags = [
-  'India' => '🇮🇳',
-  'United States' => '🇺🇸',
-  'Canada' => '🇨🇦',
-  'Mexico' => '🇲🇽',
-];
-
 $jobFields = require __DIR__ . "/../config/job-fields.php";
 
 $workplaceTypes = ["Onsite", "Hybrid", "Remote"];
@@ -809,7 +803,7 @@ $postJobIconBaseClass = "flex size-7 shrink-0 items-center justify-center rounde
                 : "") ?>">
 
     <?php if ($isClone): ?>
-      <!-- Hidden flag so POST handler knows this is a clone submission -->
+      <!-- Hidden marker so POST handler knows this is a clone submission -->
       <input type="hidden" name="clone_source_id" value="<?= $cloneId ?>">
       <div class="flex items-start gap-3 rounded-xl border border-warning/30 bg-warning/10 px-4 py-3.5 text-sm text-base-content">
         <svg class="h-5 w-5 text-warning flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
@@ -840,7 +834,7 @@ $postJobIconBaseClass = "flex size-7 shrink-0 items-center justify-center rounde
           <select name="country" id="country" class="<?= SELECT_CLASS ?> cursor-pointer" onchange="onCountryChange()" required>
             <option value="">Select country</option>
             <?php foreach ($countryData as $c => $d): ?>
-              <option value="<?= e($c) ?>" <?= oldSel('country', $c) ?>><?= e(($countryFlags[$c] ?? '') . ' ' . $c) ?></option>
+              <option value="<?= e($c) ?>" <?= oldSel('country', $c) ?>><?= e($c) ?></option>
             <?php endforeach; ?>
           </select>
         </fieldset>
@@ -867,9 +861,7 @@ $postJobIconBaseClass = "flex size-7 shrink-0 items-center justify-center rounde
           <legend class="fieldset-legend">
             Client Reference
             <span class="text-error">*</span>
-            <span class="text-xs font-normal text-base-content/50">
-              (internal only)
-            </span>
+
           </legend>
 
           <input
@@ -877,17 +869,17 @@ $postJobIconBaseClass = "flex size-7 shrink-0 items-center justify-center rounde
             name="client_code_suffix"
             id="clientCodeSuffix"
             class="<?= INPUT_CLASS ?> "
-            placeholder="12345"
-            maxlength="5"
+            placeholder="1234"
+            maxlength="4"
             value="<?= e(preg_replace("/[^0-9]/", "", $savedCcSuffix)) ?>"
             oninput="this.value=this.value.replace(/[^0-9]/g,'');updateClientCodePreview()"
-            pattern="\d{4,5}"
+            pattern="\d{4}"
             required
-            title="4 or 5 digit number" />
+            title="4 digit number" />
 
           <label class="label">
             <span class="label-text-alt text-base-content/50">
-              Enter a 4 or 5 digit client reference.
+              Enter a 4 digit client reference.
             </span>
           </label>
         </fieldset>
@@ -1053,7 +1045,7 @@ $postJobIconBaseClass = "flex size-7 shrink-0 items-center justify-center rounde
             <span class="sr-only">L means Lakhs. T means Thousands.</span>
           </div>
         </fieldset>
-        <fieldset class="fieldset sm:col-span-2">
+        <fieldset class="fieldset">
           <legend class="fieldset-legend">Currency</legend>
           <?php
           $countryCurrency = (string) (($countryData[(string) ($old['country'] ?? '')]['currency'][0] ?? ''));
@@ -1062,8 +1054,6 @@ $postJobIconBaseClass = "flex size-7 shrink-0 items-center justify-center rounde
           <input type="text" id="salaryCurrencyDisplay" class="<?= INPUT_CLASS ?> cursor-default bg-base-200 font-semibold text-base-content/80" value="<?= e($defaultCurrency) ?>" placeholder="Select country first" readonly tabindex="-1">
           <input type="hidden" name="salary_currency" id="salaryCurrency" value="<?= e($defaultCurrency) ?>">
         </fieldset>
-      </div>
-      <div id="salaryCurrencyTypeWrap" class="<?= $savedSalBoe ? 'hidden' : '' ?> mt-5 grid grid-cols-1 gap-5">
         <fieldset class="fieldset">
           <legend class="fieldset-legend">Pay Type <span class="text-error">*</span></legend>
           <select name="salary_type" id="salaryType" class="<?= SELECT_CLASS ?> cursor-pointer" required onchange="updateSalaryPreview()">
@@ -1375,7 +1365,7 @@ $postJobIconBaseClass = "flex size-7 shrink-0 items-center justify-center rounde
 
   function toggleSalaryUnitFields(countryName = '') {
     const country = countryName || document.getElementById('country')?.value || '';
-    const shouldDisableUnits = country === 'United States' || country === 'Canada';
+    const shouldDisableUnits = ['Mexico', 'United States', 'Canada'].includes(country);
     const unitSelects = [
       document.getElementById('salaryUnitFrom'),
       document.getElementById('salaryUnitTo')

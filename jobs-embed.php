@@ -30,7 +30,7 @@ try {
             id,
             job_title,
             slug,
-            job_code,
+            client_code,
             job_type,
             workplace_type,
             city,
@@ -46,9 +46,13 @@ try {
     $jobs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     foreach ($jobs as &$job) {
-        // Public detail pages use the stable slug and do not depend on legacy client codes.
-        $job['detail_url'] = 'http://localhost:8080/jobportal/job-detail.php'
-            . '?slug=' . rawurlencode($job['slug']);
+        $parts = explode('-', $job['client_code'] ?? '');
+        $job['job_code'] = $parts[1] ?? '';
+
+        // Detail URL — matches your existing job-detail.php link structure exactly
+        $job['detail_url'] = 'https://www.accelonconsulting.com/jobportal/job-detail.php'
+            . '?form_jobcode='  . rawurlencode($job['job_code'])
+            . '&slug='          . rawurlencode($job['slug']);
     }
     unset($job);
 

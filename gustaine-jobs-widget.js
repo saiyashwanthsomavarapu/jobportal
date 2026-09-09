@@ -15,10 +15,10 @@
   const API_URL      = 'https://accelonconsulting.com/jobportal/jobs-embed.php';
 
   const FLAG_MAP = {
-    'india':         'https://www.accelonconsulting.com/jobportal/flags/india.jpg',
-    'united states': 'https://www.accelonconsulting.com/jobportal/flags/us.jpg',
-    'usa':           'https://www.accelonconsulting.com/jobportal/flags/us.jpg',
-    'canada':        'https://www.accelonconsulting.com/jobportal/flags/canada.jpg',
+    'india':         'https://www.accelonconsulting.com/jobportal/flags/india.svg',
+    'united states': 'https://www.accelonconsulting.com/jobportal/flags/us.svg',
+    'usa':           'https://www.accelonconsulting.com/jobportal/flags/us.svg',
+    'canada':        'https://www.accelonconsulting.com/jobportal/flags/canada.svg',
   };
 
   /* ── CSS ─────────────────────────────────────────────────────────────────── */
@@ -100,7 +100,7 @@
   function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
   function flagHtml(country){
     const src=FLAG_MAP[(country||'').trim().toLowerCase()];
-    return src?`<img class="gjw-flag" src="${src}" alt="${esc(country)}">`:`<span style="font-size:16px">🌐</span>`;
+    return src?`<img class="gjw-flag" src="${src}" alt="${esc(country)}">`:`<span class="gjw-flag" style="display:inline-flex;align-items:center;justify-content:center;border:1px solid #d8e0ea;background:#f4f7fb;color:#667085;font-size:10px">--</span>`;
   }
 
   /* ── INIT ────────────────────────────────────────────────────────────────── */
