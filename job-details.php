@@ -116,7 +116,7 @@ $sideBar = [
     'Location'          => [
         'text' => $job['workplace_type'] === 'Remote'
             ? ($job['country'] ?? '')
-            : trim(implode(', ', array_filter([$job['city'] ?? '', $job['state_province'] ?? '', $job['country'] ?? '']))),
+            : trim(implode(', ', array_filter([$job['city'] ?? '', $job['state_province'] ?? '']))),
         'flag' => countryFlag($job['country'] ?? ''),
     ],
     'Job Type'          => $job['job_type'],

@@ -103,19 +103,13 @@ function workplaceBadgeClass(string $workplace): string
   </header> -->
 
   <main class="flex-1">
-    <!-- Hero -->
-    <section class="bg-linear-to-b from-accent-soft to-surface border-b border-line px-4 md:px-8 py-16 text-center">
-      <h1 class="font-head text-4xl md:text-5xl font-extrabold text-ink mb-3">Job Openings</h1>
-      <p class="text-ink2 text-base md:text-lg">Explore opportunities across the USA, Canada, and India.</p>
-    </section>
-
     <!-- Jobs section -->
     <section class="max-w-6xl mx-auto px-4 md:px-8 py-10" id="open-roles" aria-labelledby="jobs-title">
 
       <!-- Filter panel -->
       <div class="flex flex-col items-center">
-        <div class=" flex items-center gap-2 mb-3">
-          <label class="input flex-1 min-w-[220px]" for="search">
+        <div class="mb-3 grid w-full grid-cols-1 items-center gap-2 sm:grid-cols-2 lg:grid-cols-[minmax(220px,1.35fr)_repeat(3,minmax(150px,1fr))_auto]">
+          <label class="input w-full min-w-0" for="search">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="7"></circle>
               <path d="m20 20-4-4"></path>
@@ -124,7 +118,7 @@ function workplaceBadgeClass(string $workplace): string
             <input id="search" type="search" placeholder="Search for a role" autocomplete="off" class="grow bg-transparent focus:outline-none text-sm">
           </label>
 
-          <label class="relative flex-1 min-w-[220px]">
+          <label class="relative w-full min-w-0">
             <svg xmlns="http://www.w3.org/2000/svg" class="pointer-events-none absolute left-4 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="9"></circle>
               <path d="M3 12h18M12 3c2.5 2.5 3.7 5.5 3.7 9s-1.2 6.5-3.7 9c-2.5-2.5-3.7-5.5-3.7-9S9.5 5.5 12 3Z"></path>
@@ -136,7 +130,7 @@ function workplaceBadgeClass(string $workplace): string
             </select>
           </label>
 
-          <label class="relative flex-1 min-w-[220px]">
+          <label class="relative w-full min-w-0">
             <svg xmlns="http://www.w3.org/2000/svg" class="pointer-events-none absolute left-4 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <rect x="3" y="6" width="18" height="14" rx="2"></rect>
               <path d="M8 6V4h8v2M3 12h18"></path>
@@ -148,7 +142,7 @@ function workplaceBadgeClass(string $workplace): string
             </select>
           </label>
 
-          <label class="relative flex-1 min-w-[220px]">
+          <label class="relative w-full min-w-0">
             <svg xmlns="http://www.w3.org/2000/svg" class="pointer-events-none absolute left-4 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path d="M12 21s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12Z"></path>
               <circle cx="12" cy="9" r="2.5"></circle>
@@ -160,7 +154,7 @@ function workplaceBadgeClass(string $workplace): string
             </select>
           </label>
 
-          <button class="btn btn-ghost btn-sm shrink-0 text-ink2" id="resetFilters" type="button">Reset</button>
+          <button class="btn btn-ghost btn-sm w-full text-ink2 sm:col-span-2 lg:col-span-1 lg:w-auto" id="resetFilters" type="button">Reset</button>
         </div>
 
         <p id="resultText" class="italic text-sm text-muted mb-2" aria-live="polite">Showing roles across all locations and all teams.</p>
