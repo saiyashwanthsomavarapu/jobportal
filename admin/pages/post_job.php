@@ -20,9 +20,6 @@ $job = null;
 $isEdit = false;
 $isClone = false;
 
-$cloneNewCode = "";
-$cloneNewNumber = 0;
-
 if ($editId > 0) {
   $job = getJobById($editId);
 
@@ -41,12 +38,6 @@ if ($editId > 0) {
   }
 
   $isClone = true;
-
-  // Generate code once so it can be displayed in the form.
-  $cloneGenerated = nextJobCode("AC");
-
-  $cloneNewCode = str_replace("-", "", $cloneGenerated["code"]);
-  $cloneNewNumber = $cloneGenerated["number"];
 }
 
 /* PAGE INFORMATION */
@@ -172,15 +163,8 @@ function buildSalaryRate(array $data): string
   );
 }
 
-function generateJobCode(bool $isClone, array &$data): void
+function generateJobCode(array &$data): void
 {
-  if ($isClone && !empty($_POST["job_code_display"])) {
-    $data["job_code"] = trim($_POST["job_code_display"]);
-    $data["job_code_number"] = (int) ($_POST["job_code_number"] ?? 0);
-    $data["job_code_prefix"] = "AC";
-    return;
-  }
-
   $generated = nextJobCode("AC");
   $data["job_code"] = str_replace("-", "", $generated["code"]);
 
@@ -355,9 +339,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   $data = [
     // The job code stays locked while all form dropdowns remain editable.
     "country" => trim($_POST["country"] ?? ($isEdit ? ($job["country"] ?? "") : "")),
-    "job_code" => $isEdit ? $job["job_code"] ?? "" : trim($_POST["job_code_display"] ?? ""),
-    "job_code_prefix" => $isEdit ? $job["job_code_prefix"] ?? "" : trim($_POST["job_code_prefix"] ?? ""),
-    "job_code_number" => $isEdit ? $job["job_code_number"] ?? 0 : (int) ($_POST["job_code_number"] ?? 0),
+    "job_code" => $isEdit ? $job["job_code"] ?? "" : "",
+    "job_code_prefix" => $isEdit ? $job["job_code_prefix"] ?? "" : "",
+    "job_code_number" => $isEdit ? $job["job_code_number"] ?? 0 : 0,
     "job_title" => trim($_POST["job_title"] ?? ""),
     "city" => trim($_POST["city"] ?? ""),
     "client_code" => $ccSuffix,
@@ -443,7 +427,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       $data["our_terms"] = attachReferenceFields($data["our_terms"], $data["reference_fields"]);
       /* Generate job code for New / Clone */
       if (!$isEdit) {
-        generateJobCode($isClone, $data);
+        generateJobCode($data);
       }
 
       /* Unique slug */
@@ -811,7 +795,7 @@ $postJobIconBaseClass = "flex size-7 shrink-0 items-center justify-center rounde
         </svg>
         <div>
           <strong class="text-base-content">Cloning job <?= e($job["job_code"]) ?> — <?= e($job["job_title"]) ?></strong><br>
-          <span class="text-xs text-base-content/60">A new Job Number <strong class="text-success"><?= e($cloneNewCode) ?></strong> has been reserved. All fields are pre-filled from the source — edit as needed, then save.</span>
+          <span class="text-xs text-base-content/60">A new unique Job Number will be generated when you save. All fields are pre-filled from the source — edit as needed, then save.</span>
         </div>
       </div>
     <?php endif; ?>
@@ -859,7 +843,7 @@ $postJobIconBaseClass = "flex size-7 shrink-0 items-center justify-center rounde
 
         <fieldset class="fieldset">
           <legend class="fieldset-legend">
-            Client Reference
+            Job Code
             <span class="text-error">*</span>
 
           </legend>
@@ -1779,59 +1763,41 @@ $postJobIconBaseClass = "flex size-7 shrink-0 items-center justify-center rounde
   //  • To add a new country: add a new key below before the closing };
   //  • To disable for a country: set its value to '' (empty string).
   // ── COUNTRIES CURRENTLY CONFIGURED ────────────────────────────────
-  //    India | United States | Canada
+  //    India | United States | Canada | Mexico
   // ══════════════════════════════════════════════════════════════════════
+  const ROW_OUR_TERMS_PLACEHOLDER = `
+    <p>Accelon Consulting is a global workforce solutions partner and AI enablement leader, but above all, we are a people-first organization. Our dual commitment is simple: advancing careers and enabling organizations to thrive in a connected, intelligent future. Our culture is built on respect, transparency, and long-term growth, offering opportunities to work on high-impact projects with leading global enterprises. At Accelon, people are supported, achievements are recognized, and careers are built with purpose. To learn more about our culture and what it’s like to be part of our team, visit the <a href="https://www.accelonconsulting.com/life-at-accelon/">Life at Accelon</a> section on our website.</p>
+    <p><strong>We Offer -</strong></p>
+    <ul>
+      <li>Healthcare plans, which you may opt into at your own expense.</li>
+      <li>Sick leave under the state laws applicable to your residence.</li>
+      <li>Work-Life Balance – flexible work arrangements and realistic workloads to support employee well-being.</li>
+      <li>Healthy Work Culture – a collaborative, respectful, and growth-oriented work environment.</li>
+    </ul>
+  `;
+
+  const INDIA_OUR_TERMS_PLACEHOLDER = `
+    <p>Accelon Consulting is a global workforce solutions partner and AI enablement leader, but above all, we are a people-first organization. Our dual commitment is simple: advancing careers and enabling organizations to thrive in a connected, intelligent future. Our culture is built on respect, transparency, and long-term growth, offering opportunities to work on high-impact projects with leading global enterprises. At Accelon, people are supported, achievements are recognized, and careers are built with purpose. To learn more about our culture and what it’s like to be part of our team, visit the <a href="https://www.accelonconsulting.com/life-at-accelon/">Life at Accelon</a> section on our website.</p>
+    <p><strong>We Offer:</strong></p>
+    <ul>
+      <li>Healthcare Coverage – available for you and your immediate family.</li>
+      <li>Work-Life Balance – flexible work arrangements and realistic workloads to support employee well-being.</li>
+      <li>Healthy Work Culture – a collaborative, respectful, and growth-oriented work environment.</li>
+      <li>Provident Fund &amp; Gratuity – benefits provided in accordance with applicable statutory requirements.</li>
+    </ul>
+  `;
+
   const OUR_TERMS_PLACEHOLDERS = {
-
-    // ── INDIA ──────────────────────────────────────────────────────────
-    'India': `
-    <p><strong>Accelon Consulting</strong> is a global workforce solutions partner and AI enablement leader, but above all, we are a people‑first organization. Our dual commitment is simple: advancing careers and enabling organizations to thrive in a connected, intelligent future. We know our professionals bring specialized expertise, strategic insight, and immediate impact to every engagement. You’re not just filling a seat - you’re solving problems, leading change, and driving results. Because of that, we treat every consultant like the professional they are. Our culture is built on respect, transparency, and long‑term growth, offering opportunities to work on high‑impact projects with leading global enterprises. At Accelon, people are supported, achievements are recognized, and careers are built with purpose. To learn more about our culture and what it’s like to be part of our team, visit the <a href="https://www.accelonconsulting.com/life-at-accelon/">Life at Accelon</a> section on our website.</p>
-    <ul>
-      <li>Free Health Insurance – Comprehensive coverage for you and your dependents.</li>
-      <li>Work-Life Balance – Flexible work arrangements and realistic workloads to help you maintain a healthy balance.</li>
-      <li>Healthy Work Culture – A collaborative, respectful, and growth-oriented environment.</li>
-      <li>Provident Fund (PF) and Gratuity benefits as per statutory norms.</li>
-    </ul>
-  `,
-
-    // ── UNITED STATES ──────────────────────────────────────────────────
-    'United States': `
-    <p><strong>Accelon Consulting</strong> is a global workforce solutions partner and AI enablement leader, but above all, we are a people‑first organization. Our dual commitment is simple: advancing careers and enabling organizations to thrive in a connected, intelligent future. We know our professionals bring specialized expertise, strategic insight, and immediate impact to every engagement. You’re not just filling a seat - you’re solving problems, leading change, and driving results. Because of that, we treat every consultant like the professional they are. Our culture is built on respect, transparency, and long‑term growth, offering opportunities to work on high‑impact projects with leading global enterprises. At Accelon, people are supported, achievements are recognized, and careers are built with purpose. To learn more about our culture and what it’s like to be part of our team, visit the <a href="https://www.accelonconsulting.com/life-at-accelon/">Life at Accelon</a> section on our website.</p>
-    <ul>
-      <li>We offer healthcare plans, which you may opt into at your own expense.</li>
-      <li>Sick leave is provided under the state laws applicable to your residence.</li>
-      <li>Work–Life Balance — Flexible work arrangements and realistic workloads that support your well‑being.</li>
-      <li>Healthy Work Culture — A collaborative, respectful, and growth‑oriented environment where people thrive.</li>
-    </ul>
-  `,
-
-    // ── CANADA ─────────────────────────────────────────────────────────
-    'Canada': `
-    <p><strong>Accelon Consulting</strong> is a global workforce solutions partner and AI enablement leader, but above all, we are a people‑first organization. Our dual commitment is simple: advancing careers and enabling organizations to thrive in a connected, intelligent future. We know our professionals bring specialized expertise, strategic insight, and immediate impact to every engagement. You’re not just filling a seat - you’re solving problems, leading change, and driving results. Because of that, we treat every consultant like the professional they are. Our culture is built on respect, transparency, and long‑term growth, offering opportunities to work on high‑impact projects with leading global enterprises. At Accelon, people are supported, achievements are recognized, and careers are built with purpose. To learn more about our culture and what it’s like to be part of our team, visit the <a href="https://www.accelonconsulting.com/life-at-accelon/">Life at Accelon</a> section on our website.</p>
-    <ul>
-      <li>We offer healthcare plans, which you may opt into at your own expense.</li>
-      <li>Sick leave is provided under the province laws applicable to your residence.</li>
-      <li>Work–Life Balance — Flexible work arrangements and realistic workloads that support your well‑being.</li>
-      <li>Healthy Work Culture — A collaborative, respectful, and growth‑oriented environment where people thrive.</li>
-    </ul>
-
-  `,
-    'Mexico': `
-    <p><strong>Accelon Consulting</strong> is a global workforce solutions partner and AI enablement leader, but above all, we are a people‑first organization. Our dual commitment is simple: advancing careers and enabling organizations to thrive in a connected, intelligent future. We know our professionals bring specialized expertise, strategic insight, and immediate impact to every engagement. You’re not just filling a seat - you’re solving problems, leading change, and driving results. Because of that, we treat every consultant like the professional they are. Our culture is built on respect, transparency, and long‑term growth, offering opportunities to work on high‑impact projects with leading global enterprises. At Accelon, people are supported, achievements are recognized, and careers are built with purpose. To learn more about our culture and what it’s like to be part of our team, visit the <a href="https://www.accelonconsulting.com/life-at-accelon/">Life at Accelon</a> section on our website.</p>
-    <ul>
-      <li>We offer healthcare plans, which you may opt into at your own expense.</li>
-      <li>Sick leave is provided under the province laws applicable to your residence.</li>
-      <li>Work–Life Balance — Flexible work arrangements and realistic workloads that support your well‑being.</li>
-      <li>Healthy Work Culture — A collaborative, respectful, and growth‑oriented environment where people thrive.</li>
-    </ul>`,
-
-
+    'India': INDIA_OUR_TERMS_PLACEHOLDER,
+    'United States': ROW_OUR_TERMS_PLACEHOLDER,
+    'Canada': ROW_OUR_TERMS_PLACEHOLDER,
+    'Mexico': ROW_OUR_TERMS_PLACEHOLDER,
   }; // ← Add new countries above this line
 
   if (window.tinymce) tinymce.init({
     selector: '#job_description, #key_skills, #our_terms',
     height: 300,
-    menubar: false,
+    menubar: true,
     plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
     toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist | link image media table | removeformat',
     font_family_formats: "Lato=Lato,sans-serif;Tahoma=tahoma,arial,helvetica,sans-serif;Arial=arial,helvetica,sans-serif",

@@ -11,7 +11,7 @@ $pdo = db();
 // Get slug from URL
 $slug = $_GET['slug'] ?? '';
 if (!$slug) {
-    header('Location: https://www.accelonconsulting.com/jobportal');
+    header('Location: https://www.accelonconsulting.com/careerportal');
     exit;
 }
 
@@ -564,11 +564,11 @@ $jobShareText = implode("\n", array_filter([
             <img src="https://www.accelonconsulting.com/wp-content/uploads/2025/07/Accelon-logo.webp" alt="Accelon Consulting">
         </a>
         <span class="job-detail-nav-sep">/</span>
-        <a href="index.php" class="job-detail-nav-crumb">All Jobs</a>
+        <a href="https://www.accelonconsulting.com/jobopenings/" class="job-detail-nav-crumb">All Jobs</a>
         <span class="job-detail-nav-sep">/</span>
         <span class="job-detail-nav-crumb active"><?= e($job['job_title']) ?></span>
         <div class="job-detail-nav-actions">
-            <a href="index.php" class="job-detail-nav-link">&larr; View all roles</a>
+            <a href="https://www.accelonconsulting.com/jobopenings/" class="job-detail-nav-link">&larr; View all jobs</a>
         </div>
     </nav>
 
@@ -576,13 +576,6 @@ $jobShareText = implode("\n", array_filter([
 
         <!-- Header Card -->
         <div class="max-w-6xl mx-auto px-4 md:px-8 py-6">
-            <!-- Back link -->
-            <a href="index.php" class="inline-flex items-center gap-2 text-ink2 hover:text-primary text-sm mb-4">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                </svg>
-                Back to all jobs
-            </a>
 
             <!-- Header Card -->
             <div class="card bg-surface border-t-4 border-primary rounded-2xl shadow-sm mb-8">

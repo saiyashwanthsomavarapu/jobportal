@@ -258,7 +258,7 @@ $stats = [
                         <strong class="text-base font-semibold text-base-content">No jobs yet</strong>
                         <span class="text-sm">New job postings will appear here.</span>
                         <?php if (currentAdminCanWrite()): ?>
-                          <a class="btn btn-primary btn-sm mt-2" href="<?= ADMIN_URL ?>/pages/post_job.php">Create Job</a>
+                          <a class="btn btn-primary btn-sm !text-white  mt-2" href="<?= ADMIN_URL ?>/pages/post_job.php">Create Job</a>
                         <?php endif; ?>
                       </div>
                     </td>

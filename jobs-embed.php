@@ -50,7 +50,7 @@ try {
         $job['job_code'] = $parts[1] ?? '';
 
         // Detail URL — matches your existing job-detail.php link structure exactly
-        $job['detail_url'] = 'https://www.accelonconsulting.com/jobportal/job-detail.php'
+        $job['detail_url'] = 'https://www.accelonconsulting.com/careerportal/job-detail.php'
             . '?form_jobcode='  . rawurlencode($job['job_code'])
             . '&slug='          . rawurlencode($job['slug']);
     }

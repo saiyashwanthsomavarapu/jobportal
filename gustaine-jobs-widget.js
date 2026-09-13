@@ -6,20 +6,19 @@
  *   <div id="gustaine-jobs"></div>
  *   <script src="https://accelonconsulting.com/jobportal/gustaine-jobs-widget.js"></script>
  */
-
 (function () {
   'use strict';
 
   const cfg = window.GustaineJobsConfig || {};
   const CONTAINER_ID = cfg.containerId || 'gustaine-jobs';
-  const API_URL = 'https://navajowhite-quetzal-285579.hostingersite.com/jobs-embed.php';
+  const API_URL = 'https://www.accelonconsulting.com/careerportal/jobs-embed.php';
 
   const FLAG_MAP = {
-    'india': 'https://navajowhite-quetzal-285579.hostingersite.com/flags/india.svg',
-    'united states': 'https://navajowhite-quetzal-285579.hostingersite.com/flags/us.svg',
-    'usa': 'https://navajowhite-quetzal-285579.hostingersite.com/flags/us.svg',
-    'canada': 'https://navajowhite-quetzal-285579.hostingersite.com/flags/canada.svg',
-    'mexico': 'https://navajowhite-quetzal-285579.hostingersite.com/flags/mexico.svg',
+    'india': 'https://www.accelonconsulting.com/careerportal/flags/india.svg',
+    'united states': 'https://www.accelonconsulting.com/careerportal/flags/us.svg',
+    'usa': 'https://www.accelonconsulting.com/careerportal/flags/us.svg',
+    'canada': 'https://www.accelonconsulting.com/careerportal/flags/canada.svg',
+    'mexico': 'https://www.accelonconsulting.com/careerportal/flags/mexico.svg',
   };
 
   /* ── CSS ─────────────────────────────────────────────────────────────────── */
@@ -41,7 +40,7 @@
   }
   .gjw-fw{
     position:relative;display:flex;align-items:center;width:100%;min-width:0;
-    height:48px;border:1px solid var(--border);border-radius:8px;background:var(--surface);
+    height:42px;border:1px solid var(--border);border-radius:8px;background:var(--surface);
     box-shadow:0 1px 2px rgba(15,23,42,.06);transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;
   }
   .gjw-fw:focus-within{
@@ -121,12 +120,12 @@
     return code || String(job.job_code || '');
   }
   function detailUrl(job) {
-    if (!job.slug) return job.detail_url || 'https://www.accelonconsulting.com/jobportal/';
+    if (!job.slug) return job.detail_url || 'https://www.accelonconsulting.com/careerportal/';
     const params = new URLSearchParams({
       slug: job.slug,
       form_jobcode: cleanJobCode(job)
     });
-    return `https://www.accelonconsulting.com/jobportal/job-details.php?${params.toString()}`;
+    return `https://www.accelonconsulting.com/careerportal/job-details.php?${params.toString()}`;
   }
   function flagHtml(country) {
     const src = FLAG_MAP[(country || '').trim().toLowerCase()];
@@ -148,8 +147,7 @@
       <div class="gjw-root">
         <h2 class="gjw-title">Job Openings</h2>
         <div class="gjw-filters">
-          <div class="gjw-fw" style="position:relative" id="gjw-swrap">
-            <svg viewBox="0 0 20 20" fill="none"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div class="gjw-fw" id="gjw-swrap">
             <input class="gjw-input" id="gjw-q" type="text" placeholder="Search for a role" autocomplete="off">
             <div class="gjw-sugg" id="gjw-sugg"></div>
           </div>
@@ -224,7 +222,7 @@
       .catch(() => {
         tbody.innerHTML = `<tr><td colspan="6" class="gjw-empty">
           Unable to load jobs. Please visit
-          <a href="https://accelonconsulting.com/jobportal/"  style="color:#1A4C8F;font-weight:600">www.accelonconsulting.com/jobportal</a> directly.
+          <a href="https://accelonconsulting.com/careerportal/"  style="color:#1A4C8F;font-weight:600">www.accelonconsulting.com/careerportal</a> directly.
         </td></tr>`;
         infoEl.textContent = '';
       });
