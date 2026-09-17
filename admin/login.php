@@ -72,13 +72,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <!-- Logo / brand -->
     <div style="text-align: center; margin-bottom: 1.75rem;">
-      <h1 style="font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: #111827; letter-spacing: -0.5px;">Accelon</h1>
+      <h1 style="font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: #111111; letter-spacing: -0.5px;">Accelon</h1>
       <p style="font-size: 12.5px; color: #9aa0b4; margin-top: 4px;">Admin Management System</p>
     </div>
 
     <!-- Card -->
     <div style="border-radius: 1rem; border: 1px solid #e7e9f0; padding: 2rem; box-shadow: 0 1px 2px rgba(17, 24, 39, .04), 0 8px 24px -12px rgba(17, 24, 39, .08); background: #ffffff;">
-      <h2 style="font-family: 'Syne', sans-serif; font-size: 19px; font-weight: 700; color: #111827; margin-bottom: 4px;">Welcome back</h2>
+      <h2 style="font-family: 'Syne', sans-serif; font-size: 19px; font-weight: 700; color: #111111; margin-bottom: 4px;">Welcome back</h2>
       <p style="font-size: 13px; color: #5b6072; margin-top: 4px; margin-bottom: 1.5rem;">Sign in to your admin account</p>
 
       <?php if ($error): ?>
@@ -106,14 +106,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
           <label style="display: block; font-size: 11px; font-weight: 600; color: #9aa0b4; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;">Email Address</label>
           <input type="email" name="email" placeholder="admin@jobportal.com"
             value="<?= e($_POST["email"] ?? "") ?>" required autofocus
-            style="width: 100%; border: 1px solid #e7e9f0; border-radius: 0.5rem; padding: 10px 14px; font-size: 13.5px; color: #111827; background: #f8f9fc; outline: none; transition: all 0.2s;">
+            style="width: 100%; border: 1px solid #e7e9f0; border-radius: 0.5rem; padding: 10px 14px; font-size: 13.5px; color: #111111; background: #f8f9fc; outline: none; transition: all 0.2s;">
         </div>
 
         <div>
           <label style="display: block; font-size: 11px; font-weight: 600; color: #9aa0b4; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;">Password</label>
           <div style="position: relative;">
             <input type="password" name="password" id="passwordInput" placeholder="••••••••" required
-              style="width: 100%; border: 1px solid #e7e9f0; border-radius: 0.5rem; padding: 10px 14px; padding-right: 40px; font-size: 13.5px; color: #111827; background: #f8f9fc; outline: none; transition: all 0.2s;">
+              style="width: 100%; border: 1px solid #e7e9f0; border-radius: 0.5rem; padding: 10px 14px; padding-right: 40px; font-size: 13.5px; color: #111111; background: #f8f9fc; outline: none; transition: all 0.2s;">
             <button type="button" onclick="togglePwd()" id="pwdToggle"
               style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); padding: 6px; border-radius: 6px; color: #9aa0b4; background: none; border: none; cursor: pointer; transition: color 0.2s;">
               <svg id="eyeOpen" style="height: 17px; width: 17px;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">

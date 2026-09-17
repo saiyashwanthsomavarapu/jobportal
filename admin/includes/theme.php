@@ -8,7 +8,7 @@
     --color-accent: #1A4C8F;
     --color-accent-dark: #123863;
     --color-accent-soft: #eaf1fa;
-    --color-ink: #111827;
+    --color-ink: #111111;
     --color-ink2: #5b6072;
     --color-muted: #9aa0b4;
     --color-danger: #dc3545;
@@ -33,7 +33,7 @@
     --color-base-100: #ffffff;
     --color-base-200: #f8f9fc;
     --color-base-300: #e7e9f0;
-    --color-base-content: #111827;
+    --color-base-content: #111111;
 
     --color-primary: #1A4C8F;
     --color-primary-content: #ffffff;
@@ -41,7 +41,7 @@
     --color-secondary-content: #ffffff;
     --color-accent: #1A4C8F;
     --color-accent-content: #ffffff;
-    --color-neutral: #111827;
+    --color-neutral: #111111;
     --color-neutral-content: #ffffff;
 
     --color-info: #2563eb;
@@ -66,8 +66,8 @@
     --p: #1A4C8F;  --pc: #ffffff;
     --s: #3d6ba8;  --sc: #ffffff;
     --a: #1A4C8F;  --ac: #ffffff;
-    --n: #111827;  --nc: #ffffff;
-    --b1: #ffffff; --b2: #f8f9fc; --b3: #e7e9f0; --bc: #111827;
+    --n: #111111;  --nc: #ffffff;
+    --b1: #ffffff; --b2: #f8f9fc; --b3: #e7e9f0; --bc: #111111;
     --in: #2563eb; --ic: #ffffff;
     --su: #0f9d63; --suc: #ffffff;
     --wa: #d97706; --wac: #ffffff;
@@ -205,7 +205,7 @@
     border: 1px solid #e7e9f0 !important;
     border-top: none !important;
     border-radius: 0 0 10px 10px !important;
-    color: #111827 !important;
+    color: #111111 !important;
     font-family: "DM Sans", sans-serif !important;
     font-size: 13.5px !important;
     min-height: 130px;
@@ -239,7 +239,7 @@
   }
 
   .ql-editor {
-    color: #111827 !important;
+    color: #111111 !important;
     min-height: 130px;
   }
 

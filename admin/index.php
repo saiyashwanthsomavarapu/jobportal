@@ -136,9 +136,11 @@ $stats = [
 </head>
 
 <body data-theme="accelon">
-  <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24">
+  <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 24 24">
       <path d="M4 7h16M4 12h16M4 17h16" />
-    </svg></button>
+    </svg>
+  </button>
   <div class="sidebar-overlay" id="sidebarOverlay"></div>
   <aside class="sidebar" id="dashboardSidebar">
     <a class="brand" href="<?= ADMIN_URL ?>/index.php" aria-label="Accelon Consulting dashboard"><img src="https://www.accelonconsulting.com/wp-content/uploads/2025/07/Accelon-logo.webp" alt="Accelon Consulting" style="display:block;width:auto;height:50px;max-width:170px;padding-left:15px;object-fit:contain"></a>
@@ -157,7 +159,7 @@ $stats = [
           <path d="M3.75 21V6.75A1.5 1.5 0 0 1 5.25 5.25h6A1.5 1.5 0 0 1 12.75 6.75V21M3.75 21h16.5M3.75 21H2.25M20.25 21V10.5a1.5 1.5 0 0 0-1.5-1.5h-3a1.5 1.5 0 0 0-1.5 1.5V21" />
         </svg>Clients
       </a>
-      <?php if (currentAdminCanWrite()): ?>
+      <?php if (currentAdminCanManageAdmins()): ?>
         <a href="<?= ADMIN_URL ?>/pages/admins.php"><svg viewBox="0 0 24 24">
             <path d="M15.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM5 20a7 7 0 0 1 14 0M18 5v6M15 8h6" />
           </svg>Admin</a>
@@ -188,8 +190,11 @@ $stats = [
     </div>
   </aside>
   <main class="main">
-    <header class="page-header">
+    <header class="page-header" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:20px">
       <h1>Dashboard</h1>
+      <a class="btn btn-outline btn-sm" href="<?= CAREERS ?>" target="_blank" rel="noopener" aria-label="View site">
+        View Site
+      </a>
     </header>
     <div class="dashboard-content">
       <section class="stats-grid" aria-label="Job statistics">

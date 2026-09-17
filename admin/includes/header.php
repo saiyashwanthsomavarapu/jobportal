@@ -59,7 +59,7 @@ if (!empty($referenceShell)) {
           </svg>
           Clients
         </a>
-        <?php if (currentAdminCanWrite()): ?>
+        <?php if (currentAdminCanManageAdmins()): ?>
           <a href="<?= ADMIN_URL ?>/pages/admins.php">
             <svg viewBox="0 0 24 24">
               <path d="M15.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM5 20a7 7 0 0 1 14 0M18 5v6M15 8h6" />

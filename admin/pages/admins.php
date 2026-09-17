@@ -487,6 +487,9 @@ $postJobIconBaseClass = "flex size-7 shrink-0 items-center justify-center rounde
     <div class="min-h-screen bg-base-200/40 px-6 py-7 max-md:px-3.5 max-md:py-6">
       <header class="flex items-center justify-between gap-4 max-md:pl-12">
         <h1 class="m-0 text-2xl font-bold leading-tight text-base-content">Admin Users</h1>
+        <a class="btn btn-outline btn-sm" href="<?= CAREERS ?>" target="_blank" rel="noopener" aria-label="View site">
+          View Site
+        </a>
       </header>
 
       <?php if (!empty($errors)): ?>

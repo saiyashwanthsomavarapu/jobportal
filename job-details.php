@@ -229,7 +229,15 @@ $jobShareText = implode("\n", array_filter([
     <?php include __DIR__ . "/theme.php"; ?>
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap');
+
+        body,
+        button,
+        input,
+        select,
+        textarea {
+            font-family: 'Lato', Arial, sans-serif;
+        }
 
         .job-detail-page {
             --detail-bg: #f0f2f7;
@@ -242,7 +250,7 @@ $jobShareText = implode("\n", array_filter([
             --detail-radius-card: 18px;
             --detail-shadow-card: 0 2px 12px rgba(26, 76, 143, .07);
             min-height: 100vh;
-            font-family: 'Sora', "Helvetica Neue", Arial, sans-serif;
+            font-family: 'Lato', Arial, sans-serif;
             background: var(--detail-bg);
             color: var(--detail-text-primary);
         }
@@ -376,6 +384,7 @@ $jobShareText = implode("\n", array_filter([
 
         .job-header h1 {
             margin: 0 0 6px;
+            font-family: 'Lato', Arial, sans-serif !important;
             color: var(--detail-text-primary);
             font-size: clamp(22px, 3.2vw, 32px);
             font-weight: 700;
@@ -450,6 +459,11 @@ $jobShareText = implode("\n", array_filter([
             font-weight: 500;
         } */
 
+        .rich-content,
+        .rich-content :where(*) {
+            font-family: 'Lato', Arial, sans-serif !important;
+        }
+
         .rich-content :where(p) {
             margin-bottom: 1rem;
         }
@@ -488,6 +502,17 @@ $jobShareText = implode("\n", array_filter([
         .rich-content :where(strong) {
             font-weight: 700;
             color: var(--color-ink);
+        }
+
+        .rich-content :where(a) {
+            color: var(--color-primary) !important;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .rich-content :where(a:hover) {
+            color: #123765 !important;
         }
 
         .rich-content li[class*="MsoList"] {
@@ -564,11 +589,11 @@ $jobShareText = implode("\n", array_filter([
             <img src="https://www.accelonconsulting.com/wp-content/uploads/2025/07/Accelon-logo.webp" alt="Accelon Consulting">
         </a>
         <span class="job-detail-nav-sep">/</span>
-        <a href="https://www.accelonconsulting.com/jobopenings/" class="job-detail-nav-crumb">All Jobs</a>
+        <a href="https://www.accelonconsulting.com/careers/" class="job-detail-nav-crumb">All Jobs</a>
         <span class="job-detail-nav-sep">/</span>
         <span class="job-detail-nav-crumb active"><?= e($job['job_title']) ?></span>
         <div class="job-detail-nav-actions">
-            <a href="https://www.accelonconsulting.com/jobopenings/" class="job-detail-nav-link">&larr; View all jobs</a>
+            <a href="https://www.accelonconsulting.com/careers/" class="job-detail-nav-link">&larr; View all jobs</a>
         </div>
     </nav>
 
@@ -584,7 +609,7 @@ $jobShareText = implode("\n", array_filter([
                         <!-- <?php echo htmlspecialchars($job['type']); ?> -->
                         <?= e($job['job_type'] ?: '') ?>
                     </p>
-                    <h1 class="text-3xl font-extrabold text-ink mb-2">
+                    <h1 class="text-3xl font-extrabold text-ink mb-2" style="font-family: 'Lato', Arial, sans-serif !important;">
                         <!-- <?php echo htmlspecialchars($job['title']); ?> -->
                         <?= e($job['job_title']) ?>
                     </h1>
@@ -693,10 +718,10 @@ $jobShareText = implode("\n", array_filter([
 
                 <!-- Right Sidebar -->
                 <div class="lg:col-span-1">
-                    <div class="sticky top-25 space-y-4">
+                    <div class="sticky top-25 space-y-4 w-full">
 
                         <div class="flex flex-col items-center gap-2">
-                            <button type="button" class="btn btn-primary h-14 w-full max-w-72 rounded-xl text-base font-semibold" onclick="document.getElementById('applyJobModal').showModal(); initZohoApplyForm();">
+                            <button type="button" class="btn btn-primary h-14 w-full rounded-xl text-base font-semibold" onclick="document.getElementById('applyJobModal').showModal(); initZohoApplyForm();">
                                 Apply Now
                             </button>
                             <?php if ($days !== null && $jobCloseDate): ?>
@@ -710,7 +735,7 @@ $jobShareText = implode("\n", array_filter([
                                 </p>
                             <?php endif; ?>
                         </div>
-                        <div class="card bg-surface border border-line rounded-2xl">
+                        <div class="card bg-surface border border-line rounded-2xl w-full">
                             <div class="card-body divide-y divide-line">
                                 <?php
                                 $first = true;

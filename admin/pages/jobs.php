@@ -69,7 +69,7 @@ function renderJobsTableBody(array $jobs): string
         <div class="grid place-items-center gap-2 text-center text-base-content/60">
           <strong class="text-base font-semibold text-base-content">No jobs found</strong>
           <span class="text-sm">Try adjusting your filters or create a new job.</span>
-          <button class="btn btn-primary btn-sm !text-white mt-2" onclick="window.location.href='<?= ADMIN_URL ?>/pages/post_job.php'">Create Job</button>
+          <a class="btn btn-primary btn-sm !text-white mt-2" href="<?= ADMIN_URL ?>/pages/post_job.php">Create Job</a>
         </div>
       </td>
     </tr>
@@ -377,11 +377,13 @@ $warnMessage = flash('warn');
           <path d="M3.75 21V6.75A1.5 1.5 0 0 1 5.25 5.25h6A1.5 1.5 0 0 1 12.75 6.75V21M3.75 21h16.5M3.75 21H2.25M20.25 21V10.5a1.5 1.5 0 0 0-1.5-1.5h-3a1.5 1.5 0 0 0-1.5 1.5V21" />
         </svg>Clients
       </a>
-      <a href="<?= ADMIN_URL ?>/pages/admins.php">
-        <svg viewBox="0 0 24 24">
-          <path d="M15.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM5 20a7 7 0 0 1 14 0M18 5v6M15 8h6" />
-        </svg>Admin
-      </a>
+      <?php if (currentAdminCanManageAdmins()): ?>
+        <a href="<?= ADMIN_URL ?>/pages/admins.php">
+          <svg viewBox="0 0 24 24">
+            <path d="M15.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM5 20a7 7 0 0 1 14 0M18 5v6M15 8h6" />
+          </svg>Admin
+        </a>
+      <?php endif; ?>
     </nav>
     <div class="sidebar-footer">
       <div class="admin-row">
@@ -404,6 +406,9 @@ $warnMessage = flash('warn');
     <div class="min-h-screen bg-base-200/40 px-6 py-7 max-md:px-3.5 max-md:py-6">
       <header class="flex items-center justify-between gap-4 max-md:pl-12">
         <h1 class="m-0 text-2xl font-bold leading-tight text-base-content">Jobs</h1>
+        <a class="btn btn-outline btn-sm" href="<?= CAREERS ?>" target="_blank" rel="noopener" aria-label="View site">
+          View Site
+        </a>
         <!-- <a class="btn btn-primary btn-sm rounded-lg" href="<?= ADMIN_URL ?>/pages/post_job.php"><span class="text-lg leading-none">+</span> Create Job</a> -->
       </header>
       <?php if ($successMessage || $errorMessage || $warnMessage): $message = $successMessage ?: ($errorMessage ?: $warnMessage);

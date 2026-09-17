@@ -28,8 +28,8 @@
   .gjw-root{
     width:100%;max-width:1152px;margin:0 auto;padding:40px 16px;
     font-family:'DM Sans','Helvetica Neue',Arial,sans-serif;
-    color:#111827;background:transparent;
-    --accent:#1A4C8F;--border:#dde3ed;--surface:#fff;--muted:#6b7280;--hover:#f6f8fc;--ink:#111827;
+    color:#111111;background:transparent;
+    --accent:#1A4C8F;--border:#dde3ed;--surface:#fff;--muted:#6b7280;--hover:#f6f8fc;--ink:#111111;
   }
   .gjw-title{
     margin:0 0 24px;color:var(--ink);font-family:'Manrope','DM Sans',Arial,sans-serif;
@@ -66,25 +66,28 @@
   .gjw-btn:hover{background:var(--hover);color:var(--accent)}
   .gjw-info{font-size:14px;font-style:italic;color:var(--muted);margin:0 0 8px;text-align:center}
   .gjw-card{background:var(--surface);border-radius:16px;border:1px solid var(--border);overflow:hidden;overflow-x:auto}
-  .gjw-table{width:100%;border-collapse:collapse;min-width:720px}
+  .gjw-table{width:100%;border-collapse:collapse;min-width:880px}
   .gjw-table thead th{
     padding:16px 18px;background:var(--accent);color:#fff;text-align:left;
-    font-size:14px;font-weight:600;letter-spacing:0;
+    font-size:14px;font-weight:600;letter-spacing:0;white-space:nowrap;
   }
   .gjw-table thead th:first-child{border-top-left-radius:16px}
   .gjw-table thead th:last-child{border-top-right-radius:16px}
+  .gjw-table th:nth-child(2),.gjw-table td:nth-child(2){min-width:190px;white-space:normal;overflow-wrap:break-word;word-break:normal}
+  .gjw-table th:nth-child(3),.gjw-table td:nth-child(3){white-space:nowrap}
+  .gjw-table th:nth-child(5),.gjw-table td:nth-child(5){width:170px;white-space:nowrap}
   .gjw-table tbody tr{border-bottom:1px solid var(--border);transition:background .15s ease;cursor:pointer}
   .gjw-table tbody tr:last-child{border-bottom:none}
   .gjw-table tbody tr:hover{background:var(--hover)}
-  .gjw-table td{padding:16px 18px;font-size:14px;vertical-align:middle;color:#4b5563}
-  .gjw-link{font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;transition:color .15s ease}
+  .gjw-table td{padding:16px 18px;font-size:14px;vertical-align:middle;color:#4b5563;white-space:nowrap}
+  .gjw-link{font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;transition:color .15s ease;white-space:normal;overflow-wrap:break-word;word-break:normal}
   .gjw-link:hover{text-decoration:underline}
   .gjw-badge{display:inline-flex;align-items:center;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:500;background:#f0f2f5;color:#374151}
   .gjw-badge.remote{color:#1a5fa8;background:#e6f0fb}
   .gjw-badge.hybrid{color:#8a5a00;background:#fff4d8}
   .gjw-badge.onsite{color:#16825a;background:#e6f7f1}
-  .gjw-loc{display:flex;align-items:center;gap:8px;color:#4b5563}
-  .gjw-loc span{min-width:0;overflow-wrap:anywhere}
+  .gjw-loc{display:flex;align-items:center;gap:8px;color:#4b5563;white-space:nowrap}
+  .gjw-loc span{min-width:0;white-space:nowrap}
   .gjw-flag{width:22px;height:15px;object-fit:cover;border-radius:2px;flex-shrink:0}
   .gjw-empty{text-align:center;padding:36px 20px;color:var(--muted);font-size:14px}
   .gjw-spinner{display:flex;align-items:center;justify-content:center;gap:10px;padding:36px 20px;color:var(--muted);font-size:13px}
@@ -113,7 +116,7 @@
 
   /* ── HELPERS ─────────────────────────────────────────────────────────────── */
   function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') }
-  function fmtDate(d) { if (!d) return ''; return new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' }) }
+  function fmtDate(d) { if (!d) return ''; return new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) }
   function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') }
   function cleanJobCode(job) {
     const code = String(job.job_code || job.client_code || '').replace(/\D+/g, '');

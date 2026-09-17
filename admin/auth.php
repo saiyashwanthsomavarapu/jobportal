@@ -59,13 +59,20 @@ function adminRoleLabel(?string $role): string
 function currentAdminCanWrite(): bool
 {
     global $currentAdmin;
+    $role = strtolower(trim((string) ($currentAdmin['role'] ?? '')));
+    return in_array($role, ['superadmin', 'admin', 'user', 'editor'], true);
+}
+
+function currentAdminCanManageAdmins(): bool
+{
+    global $currentAdmin;
     return normalizeAdminRole($currentAdmin['role'] ?? '') === 'admin';
 }
 
 function requireAdminWriteAccess(): void
 {
     if (!currentAdminCanWrite()) {
-        flash('error', 'Read-only users cannot perform this action.');
+        flash('error', 'You do not have permission to perform this action.');
         redirect(ADMIN_URL . '/index.php');
     }
 }

@@ -67,7 +67,7 @@
                     404
                 </div>
 
-                <h1 style="font-family: 'Manrope', sans-serif; margin-top: 0.5rem; font-size: 1.75rem; font-weight: 700; color: #111827;">
+                <h1 style="font-family: 'Manrope', sans-serif; margin-top: 0.5rem; font-size: 1.75rem; font-weight: 700; color: #111111;">
                     Job not found
                 </h1>
 

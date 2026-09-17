@@ -10,6 +10,8 @@ if (!currentAdminCanWrite()) {
   redirect(ADMIN_URL . "/pages/jobs.php");
 }
 
+$canEditOurTerms = normalizeAdminRole($currentAdmin['role'] ?? '') === 'admin';
+
 /* LOAD JOB FOR EDIT / CLONE */
 
 $editId = (int) ($_GET["edit"] ?? 0);
@@ -408,6 +410,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $data["salary_to"] = "";
   } else {
     $data["salary_rate"] = buildSalaryRate($data);
+  }
+
+  if (!$canEditOurTerms && ($isEdit || $isClone)) {
+    $data["our_terms"] = (string) ($job["our_terms"] ?? "");
   }
 
   /*  Validation */
@@ -1075,7 +1081,7 @@ $postJobIconBaseClass = "flex size-7 shrink-0 items-center justify-center rounde
 
         <fieldset class="fieldset flex flex-col gap-1.5">
           <legend class="fieldset-legend">Benefits <span class="text-error">*</span></legend>
-          <textarea id="our_terms" name="our_terms" class="<?= TEXTAREA_CLASS ?>"><?= old("our_terms") ?></textarea>
+          <textarea id="our_terms" name="our_terms" readonly aria-disabled="true" data-readonly-editor="true"'  class="<?= TEXTAREA_CLASS ?>"><?= old("our_terms") ?></textarea>
         </fieldset>
       </div>
     </div>
@@ -1145,14 +1151,14 @@ $postJobIconBaseClass = "flex size-7 shrink-0 items-center justify-center rounde
 
 
             <!-- Cancel -->
-            <button type="button" class="btn h-10 min-h-10 w-full rounded-lg border-base-300 bg-base-100 hover:bg-base-200" onclick="window.location.href='<?= ADMIN_URL ?>/pages/jobs.php' ">
+            <button type="button" class="btn h-10 min-h-10 w-full rounded-lg border-base-300 bg-base-100 hover:bg-base-200" onclick="window.location.href=' <?= ADMIN_URL ?>/pages/jobs.php' ">
               <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="h-4 w-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2">
+                xmlns=" http://www.w3.org/2000/svg"
+            class="h-4 w-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
               Cancel
@@ -1298,6 +1304,7 @@ $postJobIconBaseClass = "flex size-7 shrink-0 items-center justify-center rounde
   const COUNTRY_DATA = <?= json_encode($countryData, JSON_UNESCAPED_UNICODE) ?>;
   const IS_EDIT = <?= json_encode($isEdit) ?>; // false for clone — country dropdown stays editable
   const IS_CLONE = <?= json_encode($isClone) ?>;
+  const OUR_TERMS_READONLY = <?= json_encode(!$canEditOurTerms) ?>;
   const SAVED_COUNTRY = <?= json_encode(old("country", $isEdit || $isClone ? $job["country"] ?? "" : "")) ?>;
   const SAVED_STATE = <?= json_encode(old("state_province", $isEdit || $isClone ? $job["state_province"] ?? "" : "")) ?>;
   const SAVED_TIMEZONE = <?= json_encode(old("timezone", $isEdit || $isClone ? $job["timezone"] ?? "" : "")) ?>;
@@ -1857,6 +1864,7 @@ $postJobIconBaseClass = "flex size-7 shrink-0 items-center justify-center rounde
       editorHost.className = 'rich-text-editor';
       textarea.insertAdjacentElement('beforebegin', editorHost);
       textarea.hidden = true;
+      const isReadonlyEditor = id === 'our_terms' && OUR_TERMS_READONLY;
       const editor = new Quill(editorHost, {
         theme: 'snow',
         placeholder: id === 'job_description' ?
@@ -1881,9 +1889,17 @@ $postJobIconBaseClass = "flex size-7 shrink-0 items-center justify-center rounde
       const toolbar = editorHost.previousElementSibling;
       if (toolbar?.classList.contains('ql-toolbar')) {
         toolbar.classList.add('!rounded-t-md', '!border-base-300', '!bg-base-200');
+        if (isReadonlyEditor) {
+          toolbar.classList.add('!hidden');
+        }
       }
       editorHost.classList.add('!min-h-[210px]', '!rounded-b-md', '!border-base-300', '!bg-base-100', 'focus-within:!border-primary', 'focus-within:!ring-2', 'focus-within:!ring-primary/20');
       editor.root.classList.add('!min-h-[210px]', '!text-sm', '!leading-6', '!text-base-content');
+      if (isReadonlyEditor) {
+        editor.disable();
+        editorHost.classList.add('!rounded-md', '!bg-base-200', '!cursor-not-allowed', '!opacity-80');
+        editor.root.setAttribute('aria-readonly', 'true');
+      }
       editor.on('text-change', () => {
         textarea.value = editor.root.innerHTML;
         updateJobActionState();

@@ -8,29 +8,29 @@
  */
 
 (function () {
-    'use strict';
+  'use strict';
 
-    const cfg = window.GustaineJobsConfig || {};
-    const CONTAINER_ID = cfg.containerId || 'gustaine-jobs';
-    const API_URL = 'http://localhost:8000/jobs-embed.php';
+  const cfg = window.GustaineJobsConfig || {};
+  const CONTAINER_ID = cfg.containerId || 'gustaine-jobs';
+  const API_URL = 'http://localhost:8000/jobs-embed.php';
 
-    const FLAG_MAP = {
-        'india': 'https://www.accelonconsulting.com/jobportal/flags/india.svg',
-        'united states': 'https://www.accelonconsulting.com/jobportal/flags/us.svg',
-        'usa': 'https://www.accelonconsulting.com/jobportal/flags/us.svg',
-        'canada': 'https://www.accelonconsulting.com/jobportal/flags/canada.svg',
-        'mexico': 'https://www.accelonconsulting.com/jobportal/flags/mexico.svg',
-    };
+  const FLAG_MAP = {
+    'india': 'https://www.accelonconsulting.com/jobportal/flags/india.svg',
+    'united states': 'https://www.accelonconsulting.com/jobportal/flags/us.svg',
+    'usa': 'https://www.accelonconsulting.com/jobportal/flags/us.svg',
+    'canada': 'https://www.accelonconsulting.com/jobportal/flags/canada.svg',
+    'mexico': 'https://www.accelonconsulting.com/jobportal/flags/mexico.svg',
+  };
 
-    /* ── CSS ─────────────────────────────────────────────────────────────────── */
-    const CSS = `
+  /* ── CSS ─────────────────────────────────────────────────────────────────── */
+  const CSS = `
   @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
   .gjw-root,.gjw-root *,.gjw-root *::before,.gjw-root *::after{box-sizing:border-box}
   .gjw-root{
     width:100%;max-width:1152px;margin:0 auto;padding:40px 16px;
     font-family:'DM Sans','Helvetica Neue',Arial,sans-serif;
-    color:#111827;background:transparent;
-    --accent:#1A4C8F;--border:#dde3ed;--surface:#fff;--muted:#6b7280;--hover:#f6f8fc;--ink:#111827;
+    color:#111111;background:transparent;
+    --accent:#1A4C8F;--border:#dde3ed;--surface:#fff;--muted:#6b7280;--hover:#f6f8fc;--ink:#111111;
   }
   .gjw-title{display:none}
   .gjw-filters{
@@ -109,39 +109,39 @@
   }
   `;
 
-    /* ── HELPERS ─────────────────────────────────────────────────────────────── */
-    function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') }
-    function fmtDate(d) { if (!d) return ''; return new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' }) }
-    function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') }
-    function cleanJobCode(job) {
-        const code = String(job.job_code || job.client_code || '').replace(/\D+/g, '');
-        return code || String(job.job_code || '');
-    }
-    function detailUrl(job) {
-        if (!job.slug) return job.detail_url || 'https://www.accelonconsulting.com/jobportal/';
-        const params = new URLSearchParams({
-            slug: job.slug,
-            form_jobcode: cleanJobCode(job)
-        });
-        return `https://www.accelonconsulting.com/jobportal/job-details.php?${params.toString()}`;
-    }
-    function flagHtml(country) {
-        const src = FLAG_MAP[(country || '').trim().toLowerCase()];
-        return src ? `<img class="gjw-flag" src="${src}" alt="${esc(country)}">` : `<span class="gjw-flag" style="display:inline-flex;align-items:center;justify-content:center;border:1px solid #d8e0ea;background:#f4f7fb;color:#667085;font-size:10px">--</span>`;
+  /* ── HELPERS ─────────────────────────────────────────────────────────────── */
+  function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') }
+  function fmtDate(d) { if (!d) return ''; return new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' }) }
+  function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') }
+  function cleanJobCode(job) {
+    const code = String(job.job_code || job.client_code || '').replace(/\D+/g, '');
+    return code || String(job.job_code || '');
+  }
+  function detailUrl(job) {
+    if (!job.slug) return job.detail_url || 'https://www.accelonconsulting.com/jobportal/';
+    const params = new URLSearchParams({
+      slug: job.slug,
+      form_jobcode: cleanJobCode(job)
+    });
+    return `https://www.accelonconsulting.com/jobportal/job-details.php?${params.toString()}`;
+  }
+  function flagHtml(country) {
+    const src = FLAG_MAP[(country || '').trim().toLowerCase()];
+    return src ? `<img class="gjw-flag" src="${src}" alt="${esc(country)}">` : `<span class="gjw-flag" style="display:inline-flex;align-items:center;justify-content:center;border:1px solid #d8e0ea;background:#f4f7fb;color:#667085;font-size:10px">--</span>`;
+  }
+
+  /* ── INIT ────────────────────────────────────────────────────────────────── */
+  function init() {
+    const root = document.getElementById(CONTAINER_ID);
+    if (!root) { console.warn('[GustaineJobs] #' + CONTAINER_ID + ' not found'); return; }
+
+    if (!document.getElementById('gjw-css')) {
+      const s = document.createElement('style');
+      s.id = 'gjw-css'; s.textContent = CSS;
+      document.head.appendChild(s);
     }
 
-    /* ── INIT ────────────────────────────────────────────────────────────────── */
-    function init() {
-        const root = document.getElementById(CONTAINER_ID);
-        if (!root) { console.warn('[GustaineJobs] #' + CONTAINER_ID + ' not found'); return; }
-
-        if (!document.getElementById('gjw-css')) {
-            const s = document.createElement('style');
-            s.id = 'gjw-css'; s.textContent = CSS;
-            document.head.appendChild(s);
-        }
-
-        root.innerHTML = `
+    root.innerHTML = `
       <div class="gjw-root">
         <h2 class="gjw-title">Job Openings</h2>
         <div class="gjw-filters">
@@ -182,64 +182,64 @@
         </div>
       </div>`;
 
-        const qEl = root.querySelector('#gjw-q');
-        const suggEl = root.querySelector('#gjw-sugg');
-        const countryEl = root.querySelector('#gjw-country');
-        const typeEl = root.querySelector('#gjw-type');
-        const wpEl = root.querySelector('#gjw-wp');
-        const resetBtn = root.querySelector('#gjw-reset');
-        const infoEl = root.querySelector('#gjw-info');
-        const tbody = root.querySelector('#gjw-body');
+    const qEl = root.querySelector('#gjw-q');
+    const suggEl = root.querySelector('#gjw-sugg');
+    const countryEl = root.querySelector('#gjw-country');
+    const typeEl = root.querySelector('#gjw-type');
+    const wpEl = root.querySelector('#gjw-wp');
+    const resetBtn = root.querySelector('#gjw-reset');
+    const infoEl = root.querySelector('#gjw-info');
+    const tbody = root.querySelector('#gjw-body');
 
-        let allJobs = [], allTitles = [], sugIdx = -1;
+    let allJobs = [], allTitles = [], sugIdx = -1;
 
-        /* ── FETCH ── */
-        fetch(API_URL)
-            .then(r => r.json())
-            .then(data => {
-                if (!data.success) throw new Error('API error');
+    /* ── FETCH ── */
+    fetch(API_URL)
+      .then(r => r.json())
+      .then(data => {
+        if (!data.success) throw new Error('API error');
 
-                allJobs = data.jobs;
-                allTitles = [...new Set(allJobs.map(j => j.job_title))];
+        allJobs = data.jobs;
+        allTitles = [...new Set(allJobs.map(j => j.job_title))];
 
-                // Populate Country from real data, matching the main index.php filter behavior
-                [...new Set(allJobs.map(j => j.country).filter(Boolean))].forEach(c => {
-                    countryEl.innerHTML += `<option value="${esc(c)}">${esc(c)}</option>`;
-                });
-                // Populate Job Type from real data
-                [...new Set(allJobs.map(j => j.job_type).filter(Boolean))].forEach(t => {
-                    typeEl.innerHTML += `<option value="${esc(t)}">${esc(t)}</option>`;
-                });
-                // Populate Workplace from real data
-                [...new Set(allJobs.map(j => j.workplace_type).filter(Boolean))].forEach(w => {
-                    wpEl.innerHTML += `<option value="${esc(w)}">${esc(w)}</option>`;
-                });
+        // Populate Country from real data, matching the main index.php filter behavior
+        [...new Set(allJobs.map(j => j.country).filter(Boolean))].forEach(c => {
+          countryEl.innerHTML += `<option value="${esc(c)}">${esc(c)}</option>`;
+        });
+        // Populate Job Type from real data
+        [...new Set(allJobs.map(j => j.job_type).filter(Boolean))].forEach(t => {
+          typeEl.innerHTML += `<option value="${esc(t)}">${esc(t)}</option>`;
+        });
+        // Populate Workplace from real data
+        [...new Set(allJobs.map(j => j.workplace_type).filter(Boolean))].forEach(w => {
+          wpEl.innerHTML += `<option value="${esc(w)}">${esc(w)}</option>`;
+        });
 
-                render(allJobs);
-                updateInfo(allJobs.length);
-            })
-            .catch(() => {
-                tbody.innerHTML = `<tr><td colspan="6" class="gjw-empty">
+        render(allJobs);
+        updateInfo(allJobs.length);
+      })
+      .catch(() => {
+        tbody.innerHTML = `<tr><td colspan="6" class="gjw-empty">
           Unable to load jobs. Please visit
           <a href="https://accelonconsulting.com/jobportal/"  style="color:#1A4C8F;font-weight:600">www.accelonconsulting.com/jobportal</a> directly.
         </td></tr>`;
-                infoEl.textContent = '';
-            });
+        infoEl.textContent = '';
+      });
 
-        /* ── RENDER ── */
-        function render(jobs) {
-            if (!jobs.length) {
-                tbody.innerHTML = '<tr><td colspan="6" class="gjw-empty">No roles match your filters.</td></tr>';
-                return;
-            }
-            tbody.innerHTML = jobs.map(j => {
-                const wp = (j.workplace_type || '').toLowerCase();
-                const wpc = ['remote', 'hybrid', 'onsite'].includes(wp) ? wp : '';
-                const loc = [j.city, j.state_province, wp === 'remote' ? j.country : ''].filter(Boolean).join(', ');
-                const code = cleanJobCode(j);
-                const url = detailUrl(j);
+    /* ── RENDER ── */
+    function render(jobs) {
+      if (!jobs.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="gjw-empty">No roles match your filters.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = jobs.map(j => {
+        const wp = (j.workplace_type || '').toLowerCase();
+        const wpc = ['remote', 'hybrid', 'onsite'].includes(wp) ? wp : '';
+        const loc = [j.city, j.state_province, wp === 'remote' ? j.country : ''].filter(Boolean).join(', ');
+        const code = cleanJobCode(j);
+        const url = detailUrl(j);
 
-                return `<tr onclick="window.open('${esc(url)}','_self')">
+        return `<tr onclick="window.open('${esc(url)}','_self')">
           <td>${esc(code)}</td>
           <td><a class="gjw-link" href="${esc(url)}"  rel="noopener" onclick="event.stopPropagation()">${esc(j.job_title)}</a></td>
           <td>${esc(j.job_type)}</td>
@@ -247,85 +247,85 @@
           <td><div class="gjw-loc"><span>${esc(loc)}</span>${flagHtml(j.country || '')}</div></td>
           <td>${fmtDate(j.open_date)}</td>
         </tr>`;
-            }).join('');
-        }
-
-        function updateInfo(count) {
-            const hasFilter = countryEl.value || typeEl.value || wpEl.value || qEl.value.trim();
-            infoEl.textContent = hasFilter
-                ? `Showing ${count} role${count !== 1 ? 's' : ''} matching your filters.`
-                : 'Showing roles across all locations and all teams.';
-        }
-
-        /* ── FILTER ── */
-        function applyFilters() {
-            const s = qEl.value.toLowerCase();
-            const c = countryEl.value;           // exact match, e.g. "India"
-            const jt = typeEl.value;
-            const wp = wpEl.value;
-
-            const filtered = allJobs.filter(j =>
-                (!s || (j.job_title || '').toLowerCase().includes(s) || cleanJobCode(j).includes(s))
-                && (!c || j.country === c)
-                && (!jt || j.job_type === jt)
-                && (!wp || j.workplace_type === wp)
-            );
-            render(filtered);
-            updateInfo(filtered.length);
-        }
-
-        /* ── AUTOCOMPLETE ── */
-        function showSugg() {
-            const q = qEl.value.trim().toLowerCase();
-            if (!q) { suggEl.classList.remove('open'); return; }
-            const hits = allTitles.filter(t => t.toLowerCase().includes(q)).slice(0, 7);
-            if (!hits.length) { suggEl.classList.remove('open'); return; }
-            suggEl.innerHTML = hits.map((t, i) => {
-                const hi = t.replace(new RegExp(`(${escRe(q)})`, 'gi'), '$1');
-                return `<div class="gjw-si" data-t="${esc(t)}">${hi}</div>`;
-            }).join('');
-            suggEl.classList.add('open'); sugIdx = -1;
-            suggEl.querySelectorAll('.gjw-si').forEach(el => {
-                el.addEventListener('mousedown', e => {
-                    e.preventDefault(); qEl.value = el.dataset.t;
-                    suggEl.classList.remove('open'); applyFilters();
-                });
-            });
-        }
-
-        function moveSug(dir) {
-            const items = suggEl.querySelectorAll('.gjw-si'); if (!items.length) return;
-            sugIdx = Math.max(-1, Math.min(sugIdx + dir, items.length - 1));
-            items.forEach((el, i) => el.classList.toggle('active', i === sugIdx));
-        }
-
-        /* ── EVENTS ── */
-        qEl.addEventListener('input', () => { applyFilters(); showSugg(); });
-        qEl.addEventListener('focus', showSugg);
-        qEl.addEventListener('keydown', e => {
-            if (!suggEl.classList.contains('open')) return;
-            if (e.key === 'ArrowDown') { e.preventDefault(); moveSug(1); }
-            else if (e.key === 'ArrowUp') { e.preventDefault(); moveSug(-1); }
-            else if (e.key === 'Enter') {
-                const a = suggEl.querySelector('.gjw-si.active');
-                if (a) { qEl.value = a.dataset.t; suggEl.classList.remove('open'); applyFilters(); }
-                else suggEl.classList.remove('open');
-            }
-            else if (e.key === 'Escape') suggEl.classList.remove('open');
-        });
-        countryEl.addEventListener('change', applyFilters);
-        typeEl.addEventListener('change', applyFilters);
-        wpEl.addEventListener('change', applyFilters);
-        resetBtn.addEventListener('click', () => {
-            qEl.value = ''; countryEl.value = ''; typeEl.value = ''; wpEl.value = '';
-            suggEl.classList.remove('open'); applyFilters();
-        });
-        document.addEventListener('click', e => {
-            if (!e.target.closest('#gjw-swrap')) suggEl.classList.remove('open');
-        });
+      }).join('');
     }
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-    else init();
+    function updateInfo(count) {
+      const hasFilter = countryEl.value || typeEl.value || wpEl.value || qEl.value.trim();
+      infoEl.textContent = hasFilter
+        ? `Showing ${count} role${count !== 1 ? 's' : ''} matching your filters.`
+        : 'Showing roles across all locations and all teams.';
+    }
+
+    /* ── FILTER ── */
+    function applyFilters() {
+      const s = qEl.value.toLowerCase();
+      const c = countryEl.value;           // exact match, e.g. "India"
+      const jt = typeEl.value;
+      const wp = wpEl.value;
+
+      const filtered = allJobs.filter(j =>
+        (!s || (j.job_title || '').toLowerCase().includes(s) || cleanJobCode(j).includes(s))
+        && (!c || j.country === c)
+        && (!jt || j.job_type === jt)
+        && (!wp || j.workplace_type === wp)
+      );
+      render(filtered);
+      updateInfo(filtered.length);
+    }
+
+    /* ── AUTOCOMPLETE ── */
+    function showSugg() {
+      const q = qEl.value.trim().toLowerCase();
+      if (!q) { suggEl.classList.remove('open'); return; }
+      const hits = allTitles.filter(t => t.toLowerCase().includes(q)).slice(0, 7);
+      if (!hits.length) { suggEl.classList.remove('open'); return; }
+      suggEl.innerHTML = hits.map((t, i) => {
+        const hi = t.replace(new RegExp(`(${escRe(q)})`, 'gi'), '$1');
+        return `<div class="gjw-si" data-t="${esc(t)}">${hi}</div>`;
+      }).join('');
+      suggEl.classList.add('open'); sugIdx = -1;
+      suggEl.querySelectorAll('.gjw-si').forEach(el => {
+        el.addEventListener('mousedown', e => {
+          e.preventDefault(); qEl.value = el.dataset.t;
+          suggEl.classList.remove('open'); applyFilters();
+        });
+      });
+    }
+
+    function moveSug(dir) {
+      const items = suggEl.querySelectorAll('.gjw-si'); if (!items.length) return;
+      sugIdx = Math.max(-1, Math.min(sugIdx + dir, items.length - 1));
+      items.forEach((el, i) => el.classList.toggle('active', i === sugIdx));
+    }
+
+    /* ── EVENTS ── */
+    qEl.addEventListener('input', () => { applyFilters(); showSugg(); });
+    qEl.addEventListener('focus', showSugg);
+    qEl.addEventListener('keydown', e => {
+      if (!suggEl.classList.contains('open')) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); moveSug(1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); moveSug(-1); }
+      else if (e.key === 'Enter') {
+        const a = suggEl.querySelector('.gjw-si.active');
+        if (a) { qEl.value = a.dataset.t; suggEl.classList.remove('open'); applyFilters(); }
+        else suggEl.classList.remove('open');
+      }
+      else if (e.key === 'Escape') suggEl.classList.remove('open');
+    });
+    countryEl.addEventListener('change', applyFilters);
+    typeEl.addEventListener('change', applyFilters);
+    wpEl.addEventListener('change', applyFilters);
+    resetBtn.addEventListener('click', () => {
+      qEl.value = ''; countryEl.value = ''; typeEl.value = ''; wpEl.value = '';
+      suggEl.classList.remove('open'); applyFilters();
+    });
+    document.addEventListener('click', e => {
+      if (!e.target.closest('#gjw-swrap')) suggEl.classList.remove('open');
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 
 })();

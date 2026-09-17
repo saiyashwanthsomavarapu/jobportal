@@ -16,7 +16,7 @@ define('DB_CHARSET',  'utf8mb4');
 define('SITE_NAME',   'Accelon');
 define('SITE_URL',    'http://localhost:8000');  // ← change
 define('ADMIN_URL',   SITE_URL . '/admin');
-
+define('CAREERS', 'https://www.accelonconsulting.com/careers');
 define('TIMEZONE',    'Asia/Kolkata');  // ← change to your server TZ
 date_default_timezone_set(TIMEZONE);
 

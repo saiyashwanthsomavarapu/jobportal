@@ -43,7 +43,7 @@
           <path d="M3.75 21V6.75A1.5 1.5 0 0 1 5.25 5.25h6A1.5 1.5 0 0 1 12.75 6.75V21M3.75 21h16.5M3.75 21H2.25M20.25 21V10.5a1.5 1.5 0 0 0-1.5-1.5h-3a1.5 1.5 0 0 0-1.5 1.5V21" />
         </svg> Clients
       </a>
-      <?php if (currentAdminCanWrite()): ?>
+      <?php if (currentAdminCanManageAdmins()): ?>
         <a class="<?= basename($_SERVER['PHP_SELF']) === 'admins.php' ? 'active' : '' ?>" href="<?= ADMIN_URL ?>/pages/admins.php">
           <svg viewBox="0 0 24 24">
             <path d="M15.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM5 20a7 7 0 0 1 14 0M18 5v6M15 8h6" />
