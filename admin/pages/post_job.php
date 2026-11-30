@@ -10,7 +10,7 @@ if (!currentAdminCanWrite()) {
   redirect(ADMIN_URL . "/pages/jobs.php");
 }
 
-$canEditOurTerms = normalizeAdminRole($currentAdmin['role'] ?? '') === 'admin';
+$isOurTermsReadOnly = true;
 
 /* LOAD JOB FOR EDIT / CLONE */
 
@@ -260,7 +260,7 @@ function validateJob(array $data, bool $draftOnly = false): array
   }
 
   if (!richTextHasContent((string) $data["our_terms"])) {
-    $errors[] = "Benefits are required.";
+    $errors[] = "About Us are required.";
   }
 
   return $errors;
@@ -412,7 +412,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $data["salary_rate"] = buildSalaryRate($data);
   }
 
-  if (!$canEditOurTerms && ($isEdit || $isClone)) {
+  if ($isOurTermsReadOnly && ($isEdit || $isClone)) {
     $data["our_terms"] = (string) ($job["our_terms"] ?? "");
   }
 
@@ -1080,8 +1080,8 @@ $postJobIconBaseClass = "flex size-7 shrink-0 items-center justify-center rounde
         </fieldset>
 
         <fieldset class="fieldset flex flex-col gap-1.5">
-          <legend class="fieldset-legend">Benefits <span class="text-error">*</span></legend>
-          <textarea id="our_terms" name="our_terms" readonly aria-disabled="true" data-readonly-editor="true"'  class="<?= TEXTAREA_CLASS ?>"><?= old("our_terms") ?></textarea>
+          <legend class="fieldset-legend">About Us <span class="text-error">*</span></legend>
+          <textarea id="our_terms" name="our_terms" readonly aria-disabled="true" data-readonly-editor="true" class="<?= TEXTAREA_CLASS ?>"><?= old("our_terms") ?></textarea>
         </fieldset>
       </div>
     </div>
@@ -1154,11 +1154,11 @@ $postJobIconBaseClass = "flex size-7 shrink-0 items-center justify-center rounde
             <button type="button" class="btn h-10 min-h-10 w-full rounded-lg border-base-300 bg-base-100 hover:bg-base-200" onclick="window.location.href=' <?= ADMIN_URL ?>/pages/jobs.php' ">
               <svg
                 xmlns=" http://www.w3.org/2000/svg"
-            class="h-4 w-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="2">
+                class="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
               Cancel
@@ -1304,7 +1304,7 @@ $postJobIconBaseClass = "flex size-7 shrink-0 items-center justify-center rounde
   const COUNTRY_DATA = <?= json_encode($countryData, JSON_UNESCAPED_UNICODE) ?>;
   const IS_EDIT = <?= json_encode($isEdit) ?>; // false for clone — country dropdown stays editable
   const IS_CLONE = <?= json_encode($isClone) ?>;
-  const OUR_TERMS_READONLY = <?= json_encode(!$canEditOurTerms) ?>;
+  const OUR_TERMS_READONLY = <?= json_encode($isOurTermsReadOnly) ?>;
   const SAVED_COUNTRY = <?= json_encode(old("country", $isEdit || $isClone ? $job["country"] ?? "" : "")) ?>;
   const SAVED_STATE = <?= json_encode(old("state_province", $isEdit || $isClone ? $job["state_province"] ?? "" : "")) ?>;
   const SAVED_TIMEZONE = <?= json_encode(old("timezone", $isEdit || $isClone ? $job["timezone"] ?? "" : "")) ?>;
@@ -1807,7 +1807,7 @@ $postJobIconBaseClass = "flex size-7 shrink-0 items-center justify-center rounde
     menubar: true,
     plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
     toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist | link image media table | removeformat',
-    font_family_formats: "Lato=Lato,sans-serif;Tahoma=tahoma,arial,helvetica,sans-serif;Arial=arial,helvetica,sans-serif",
+    font_family_formats: "Lato=Lato,sans-serif;Tahoma=tahoma,helvetica,sans-serif;helvetica,sans-serif",
     font_size_formats: "8pt 9pt 10pt 11pt 12pt 14pt 16pt 18pt 24pt 36pt",
     content_style: `
       body {

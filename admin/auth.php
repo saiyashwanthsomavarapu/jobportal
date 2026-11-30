@@ -11,7 +11,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params([
         'lifetime' => SESSION_TIMEOUT,
         'path'     => '/',
-        'secure'   => false,   // set true on HTTPS
+        'secure'   => true,   // set true on HTTPS
         'httponly' => true,
         'samesite' => 'Strict',
     ]);
